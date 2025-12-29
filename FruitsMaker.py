@@ -50,7 +50,7 @@ class ItemMaker:
     def __init__(self):
         self.items = []
 
-    def str23obj(self, line):
+    def str_to_obj(self, line):
         parts = line.split(';')
         item_type = parts[0].strip()
 
@@ -65,15 +65,14 @@ class ItemMaker:
             taste = parts[1].strip().strip('"')
             price = int(parts[2].strip())
             item = Juice(taste, price)
-
         return item
-    #
-    # def ManageNewItems(self, lines):
-    #         for line in lines:
-    #
-    #
-    #         self.items.append(item)
-    #     return self.items
+
+    def ManageNewItems(self, lines):
+        for line in lines:
+
+            item = self.str_to_obj(line)
+            self.items.append(item)
+        return self.items
 
 
 class ItemShower:
